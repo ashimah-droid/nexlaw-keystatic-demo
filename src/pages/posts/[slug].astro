@@ -13,13 +13,32 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+const seoTitle = post.data.metaTitle || post.data.title;
+const seoDescription = post.data.metaDescription || post.data.summary;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{post.data.title} | NexLaw.AI Demo</title>
+
+    <title>{seoTitle} | NexLaw.AI Demo</title>
+    <meta name="description" content={seoDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    {post.data.ogImage && <meta property="og:image" content={post.data.ogImage} />}
+
+    <meta name="twitter:card" content={post.data.ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={seoTitle} />
+    <meta name="twitter:description" content={seoDescription} />
+    {post.data.ogImage && <meta name="twitter:image" content={post.data.ogImage} />}
+
     <style>
       body {
         font-family: system-ui, -apple-system, sans-serif;
