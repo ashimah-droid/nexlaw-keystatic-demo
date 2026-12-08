@@ -1,12 +1,10 @@
 import { config, fields, collection } from '@keystatic/core';
 
 export default config({
-  storage: import.meta.env.DEV
-    ? { kind: 'local' }
-    : {
-        kind: 'github',
-        repo: 'ashimah-droid/nexlaw-keystatic-demo',
-      },
+  storage: {
+    kind: 'github',
+    repo: 'ashimah-droid/nexlaw-keystatic-demo',
+  },
   collections: {
     posts: collection({
       label: 'Blog & Legal Updates',
