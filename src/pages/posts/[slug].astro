@@ -1,14 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts
-    .filter((post) => post.data.status === 'published')
-    .map((post) => ({
-      params: { slug: post.id },
-      props: { post },
-    }));
+    const posts = await getCollection("posts");
+    return posts
+        .filter((post) => post.data.status === "published")
+        .map((post) => ({
+            params: { slug: post.id },
+            props: { post },
+        }));
 }
 
 const { post } = Astro.props;
@@ -16,78 +16,106 @@ const { Content } = await render(post);
 
 const seoTitle = post.data.metaTitle || post.data.title;
 const seoDescription = post.data.metaDescription || post.data.summary;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
+    .href;
 ---
 
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>{seoTitle} | NexLaw.AI Demo</title>
-    <meta name="description" content={seoDescription} />
-    <link rel="canonical" href={canonicalUrl} />
+        <title>{seoTitle} | NexLaw.AI Demo</title>
+        <meta name="description" content={seoDescription} />
+        <link rel="canonical" href={canonicalUrl} />
 
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content={seoTitle} />
-    <meta property="og:description" content={seoDescription} />
-    <meta property="og:url" content={canonicalUrl} />
-    {post.data.ogImage && <meta property="og:image" content={post.data.ogImage} />}
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={seoDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        {post.data.ogImage && (
+            <meta property="og:image" content={post.data.ogImage} />
+        )}
 
-    <meta name="twitter:card" content={post.data.ogImage ? 'summary_large_image' : 'summary'} />
-    <meta name="twitter:title" content={seoTitle} />
-    <meta name="twitter:description" content={seoDescription} />
-    {post.data.ogImage && <meta name="twitter:image" content={post.data.ogImage} />}
+        <meta
+            name="twitter:card"
+            content={post.data.ogImage ? "summary_large_image" : "summary"}
+        />
+        <meta name="twitter:title" content={seoTitle} />
+        <meta name="twitter:description" content={seoDescription} />
+        {post.data.ogImage && (
+            <meta name="twitter:image" content={post.data.ogImage} />
+        )}
 
-    <style>
-      body {
-        font-family: system-ui, -apple-system, sans-serif;
-        margin: 0;
-        background: #f8fafc;
-        color: #0f172a;
-        line-height: 1.7;
-      }
-      header {
-        background: #0f172a;
-        color: #fff;
-        padding: 1.25rem 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      header a {
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      main {
-        max-width: 760px;
-        margin: 2.5rem auto;
-        background: #fff;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 2rem;
-      }
-      .back {
-        display: inline-block;
-        margin-bottom: 1rem;
-        color: #2563eb;
-        text-decoration: none;
-        font-weight: 600;
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <a href="/">NexLaw.AI (CMS Sandbox)</a>
-      <a href="/keystatic">Open Keystatic Admin</a>
-    </header>
-    <main>
-      <a class="back" href="/">&larr; Back to Home</a>
-      <h1>{post.data.title}</h1>
-      <p><em>{post.data.summary}</em></p>
-      <hr />
-      <Content />
-    </main>
-  </body>
+        <style>
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                margin: 0;
+                background: #f8fafc;
+                color: #0f172a;
+                line-height: 1.7;
+            }
+            .featured {
+                display: block;
+                width: 100%;
+                border-radius: 12px;
+                margin: 1rem 0 1.5rem;
+            }
+            header {
+                background: #0f172a;
+                color: #fff;
+                padding: 1.25rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            header a {
+                color: #fff;
+                text-decoration: none;
+                font-weight: 600;
+            }
+            main {
+                max-width: 760px;
+                margin: 2.5rem auto;
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 2rem;
+            }
+            .back {
+                display: inline-block;
+                margin-bottom: 1rem;
+                color: #2563eb;
+                text-decoration: none;
+                font-weight: 600;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <a href="/">NexLaw.AI (CMS Sandbox)</a>
+            <a href="/keystatic">Open Keystatic Admin</a>
+        </header>
+        <main>
+            <a class="back" href="/">
+                &larr; Back to Home
+            </a>
+            {post.data.featuredImage && (
+                <img
+                    class="featured"
+                    src={post.data.featuredImage}
+                    alt={post.data.featuredImageAlt || post.data.title}
+                />
+            )}
+            <h1>{post.data.title}</h1>
+            <p>
+                <em>{post.data.summary}</em>
+            </p>
+            <hr />
+            <Content />
+        </main>
+    </body>
 </html>

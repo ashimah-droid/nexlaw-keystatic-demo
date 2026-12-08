@@ -7,6 +7,8 @@ const posts = defineCollection({
     schema: z.object({
         title: z.string(),
         summary: z.string().optional().default(''),
+        featuredImage: z.string().optional().default(''),
+        featuredImageAlt: z.string().optional().default(''),
         metaTitle: z.string().optional().default(''),
         metaDescription: z.string().optional().default(''),
         ogImage: z.string().optional().default(''),

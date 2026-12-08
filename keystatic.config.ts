@@ -17,6 +17,16 @@ export default config({
                     label: 'Summary',
                     multiline: true,
                 }),
+                featuredImage: fields.image({
+                    label: 'Featured Image',
+                    description: 'Gambar utama di atas artikel (ideal 1200 x 630)',
+                    directory: 'public/images/posts',
+                    publicPath: '/images/posts/',
+                }),
+                featuredImageAlt: fields.text({
+                    label: 'Featured Image Alt Text',
+                    description: 'Penerangan ringkas gambar (untuk SEO dan akses)',
+                }),
                 metaTitle: fields.text({
                     label: 'Meta Title',
                     description: 'Tajuk di Google (ideal 50-60 aksara)',
